@@ -22,8 +22,10 @@ for pokemon in pokemon.csv:
 
 Fights will be modeled as a list that holds the fight IDs. It is the user's responsibility to provide the fight ID and the detail.
 
+```
 SET fight:1 { "__p1": "Pikachu", "__p2": "Raichu" }
 LPUSH fights __fight:1
+```
 
 ## Commands and Internals
 
