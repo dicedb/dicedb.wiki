@@ -1,6 +1,4 @@
-# List of Integers
-
-DiceDB supports list that could hold integers and provides a specific set of commands to operate on them. The standard operations available on the list of integers are
+DiceDB supports a list that could hold integers and provides a specific set of commands to operate on them. The standard operations available on the list of integers are
 
 1. `LINTINSERT` to insert an integer in the list at a specific index
 2. `LINTREMOVE` to remove an integer from the list present at a specific index
@@ -9,7 +7,7 @@ DiceDB supports list that could hold integers and provides a specific set of com
 
 ## `LINTINSERT`
 
-`LINSERT` command inserts the element `e` at the specified `index` in the given list identified by `key`. If request, the elements will be shifted to create space for the new inserted element.
+`LINSERT` command inserts the element `e` at the specified `index` in the given list identified by `key`. If request, the elements will be shifted to create space for the newly inserted element.
 
 ```
 > LINSERT <key> <index> <member>
