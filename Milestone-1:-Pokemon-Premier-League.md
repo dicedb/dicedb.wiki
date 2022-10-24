@@ -23,22 +23,19 @@ for pokemon in pokemon.csv:
 Fights will be modeled as a list that holds the fight IDs. It is the user's responsibility to provide the fight ID and the detail.
 
 ```
-SET fight:1 { "__p1": "Pikachu", "__p2": "Raichu" }
-LPUSH fights __fight:1
+> SET fight:1 "Pikachu vs Raichu"
+> LINSERT fights 0 __fight:1
 ```
 
 ## Commands and Internals
 
-To avoid data duplication, we would need to support References. We define convention according to which any key/attribute that starts with a double underscore `__` will be interpreted as a reference.
+To avoid data duplication, we support convention-based **References**. Any key/attribute that starts with a double underscore `__` will be interpreted as a reference to a global key in our store.
 
 For example, pushing `__fight:1` in the list implies we are referencing the key `fight:1` in the list, although we are just storing the ID in the list.
 
-The command we introduce is `LINSERTFRONT` to insert the element in the front of the list. The command takes two arguments `key` and the `member`. By executing this command, we would be inserting the `member` at the front of the list identified by key `key`.
+The command we introduce is `LINSERT` to insert the element at a specified index in the list. The command takes three arguments `key`, the `index`, and the `member`. By executing this command, we would be inserting the `member` in the list identified by key `key` at the specified `index`.
 
 ```
-LINSERTFRONT <key> <member>
+LINSERT <key> <index> <member>
 ```
 
-## Flow
-
-> specify the data flow and the commands fired to power this section
