@@ -27,7 +27,7 @@ The JSON equivalent of response is
 [
   "users:1:product_view:a": [
     ["users:1:product_view:a", "{\"platform\":\"android\"}"],
-    ["users:1:product_view:a", "{\"platform\":\"ios
+    ["users:1:product_view:a", "{\"platform\":\"ios\"}"]
   ],
   "users:1:product_view:b": [
     ...
